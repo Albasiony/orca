@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ORCA • أكاديمية أوركا للسباحة</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #111827;
+            --text: #2f3845;
+            --bg: #f5f7fb;
+            --accent: #ff6a00;
+            --accent-2: #dbeafe;
+            --success: #22c55e;
+            --error: #ef4444;
+            --warn: #f59e0b;
+            --card: #ffffff;
+            --muted: #9aa3af;
+            --shadow: 0 12px 30px rgba(0, 0, 0, .08);
+            --radius: 18px;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Cairo', 'Inter', system-ui, sans-serif
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        .container {
+            width: min(1200px, 92%);
+            margin-inline: auto
+        }
+
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: var(--primary);
+            color: #fff;
+            box-shadow: var(--shadow)
+        }
+
+        .nav .wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 0
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800
+        }
+
+        .brand .dot {
+            width: 34px;
+            height: 34px;
+            border-radius: 12px;
+            background: var(--accent)
+        }
+
+        .links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap
+        }
+
+        .links a {
+            opacity: .9
+        }
+
+        .links a:hover {
+            opacity: 1
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 18px;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            font-weight: 700
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 8px 18px rgba(255, 106, 0, .3)
+        }
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, .08);
+            color: #fff
+        }
+
+        .hero {
+            background: linear-gradient(180deg, #0f172a, #111827 40%, #0f172a);
+            color: #fff;
+            padding: 54px 0 64px;
+            position: relative;
+            overflow: hidden
+        }
+
+        .hero .grid {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 26px;
+            align-items: center
+        }
+
+        .h1 {
+            font-size: 42px;
+            line-height: 1.25;
+            margin: 0 0 10px;
+            font-weight: 800
+        }
+
+        .lead {
+            opacity: .9;
+            margin-bottom: 20px
+        }
+
+        .video {
+            background: #2b3446;
+            border-radius: 22px;
+            aspect-ratio: 16/9;
+            display: grid;
+            place-items: center;
+            position: relative;
+            box-shadow: var(--shadow)
+        }
+
+        .play {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: #fff;
+            color: var(--primary);
+            display: grid;
+            place-items: center;
+            font-weight: 800
+        }
+
+        .cta {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        section {
+            padding: 60px 0
+        }
+
+        h2 {
+            font-size: 28px;
+            margin: 0 0 18px
+        }
+
+        .muted {
+            color: var(--muted)
+        }
+
+        .bar {
+            background: #fff;
+            border-radius: 22px;
+            padding: 18px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            box-shadow: var(--shadow)
+        }
+
+        .bar .item {
+            background: var(--accent-2);
+            padding: 14px;
+            border-radius: 16px;
+            display: flex;
+            gap: 10px;
+            align-items: center
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 16px
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 22px;
+            box-shadow: var(--shadow);
+            padding: 16px;
+            position: relative;
+            overflow: hidden;
+            animation: slideUp .6s ease both
+        }
+
+        .badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: var(--accent);
+            color: #fff;
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-size: 12px
+        }
+
+        .avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            object-fit: cover;
+            background: #eee
+        }
+
+        .stars {
+            color: #f59e0b
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            background: #fff;
+            font-family: inherit
+        }
+
+        label {
+            font-size: 14px;
+            color: #6b7280
+        }
+
+        .pill {
+            display: inline-flex;
+            gap: 6px;
+            align-items: center;
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-size: 12px
+        }
+
+        .pill.warn {
+            background: #fff7ed;
+            color: #9a3412
+        }
+
+        .pill.ok {
+            background: #ecfdf5;
+            color: #065f46
+        }
+
+        .pill.exp {
+            background: #fee2e2;
+            color: #991b1b
+        }
+
+        .admin {
+            display: none
+        }
+
+        .admin.show {
+            display: block
+        }
+
+        .table {
+            overflow: auto;
+            border-radius: 16px;
+            background: #fff;
+            box-shadow: var(--shadow)
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse
+        }
+
+        th,
+        td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #eee;
+            white-space: nowrap
+        }
+
+        th {
+            background: #f9fafb;
+            text-align: right
+        }
+
+        .action {
+            display: flex;
+            gap: 8px
+        }
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(17, 24, 39, .6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px
+        }
+
+        .modal.show {
+            display: flex
+        }
+
+        .modal .box {
+            background: #fff;
+            border-radius: 22px;
+            padding: 22px;
+            width: min(520px, 94%);
+            box-shadow: var(--shadow)
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 12px
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            transition: transform .25s ease
+        }
+
+        .gallery img:hover {
+            transform: scale(1.03)
+        }
+
+        footer {
+            background: var(--primary);
+            color: #cbd5e1;
+            padding: 30px 0;
+            margin-top: 50px
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        .toasts {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 60
+        }
+
+        .toast {
+            background: #fff;
+            border-right: 6px solid var(--accent);
+            padding: 12px 14px;
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+            min-width: 260px
+        }
+
+        .toast.warn {
+            border-right-color: var(--warn)
+        }
+
+        .toast.err {
+            border-right-color: var(--error)
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="nav">
+        <div class="container wrap">
+            <div class="brand"><span class="dot"></span><span>ORCA</span></div>
+            <div class="links">
+                <a href="#home">الرئيسية</a>
+                <a href="#about">من نحن</a>
+                <a href="#gallery">المعرض</a>
+                <a href="#pros">أمهر السباحين</a>
+                <a href="#inquiry">استعلام</a>
+                <a href="#admin">لوحة التحكم</a>
+            </div>
+            <button class="btn btn-ghost" id="loginBtn">تسجيل دخول</button>
+        </div>
+    </nav>
+
+    <header id="home" class="hero">
+        <div class="container grid">
+            <div>
+                <h1 class="h1">خُض التجربة مع <span style="color:#ffb26b">أوركا</span> للسباحة</h1>
+                <p class="lead">مدربين معتمدين، مستويات لكل الأعمار، ومتابعة إنجازاتك في أجواء ابعة إنجازاتك في أجواابعة
+                    إنجازاتك في أجواابعة إنجازاتك في أجواابعة إنجازاتك في أجواابعة إنجازاتك في أجواابعة إنجازاتك في
+                    أجواابعة إنجازاتك في أجواابعة إنجازاتك في أجواابعة إنجازاتك في أجواابعة إنجازاتك في أجواابعة
+                    إنجازاتك في أجواابعة إنجازاتك في أجوا احترافية وآمنة.</p>
+                <div class="cta"><a class="btn btn-primary" href="#inquiry">استعلم عن اشتراكك</a><a
+                        class="btn btn-ghost" href="#about">تعرّف علينا</a></div>
+            </div>
+            <div class="video" title="فيديو توضيحي للأكاديمية">
+                <div class="play">▶</div>
+            </div>
+        </div>
+        <div class="container" style="margin-top:22px">
+            <div class="bar">
+                <div class="item">🏅 <div><b>مدربون معتمدون</b>
+                        <div class="muted">خبرة عالية واحتراف</div>
+                    </div>
+                </div>
+                <div class="item">📊 <div><b>مستويات لكل الأعمار</b>
+                        <div class="muted">من تعليم حتى فرق</div>
+                    </div>
+                </div>
+                <div class="item">📈 <div><b>متابعة الإنجاز</b>
+                        <div class="muted">لوحة تقارير ذكية</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="about">
+        <div class="container">
+            <h2>نبذة تعريفيّة</h2>
+            <p class="muted">أكاديمية أوركا توفّر بيئة آمنة وملهمة لتعلّم السباحة، مع برامج تناسب المحة، مع برامج تناسب
+                المبتدئ والمحترحة، مع برامج تناسب المبتدئ والمحترحة، مع برامج تناسب المبتدئ والمحترحة، مع برامج تناسب
+                المبتدئ والمحترحة، مع برامج تناسب المبتدئ والمحترحة، مع برامج تناسب المبتدئ والمحترحة، مع برامج تناسب
+                المبتدئ والمحترحة، مع برامج تناسب المبتدئ والمحترحة، مع برامج تناسب المبتدئ والمحترحة، مع برامج تناسب
+                المبتدئ والمحتربتدئ والمحترف.</p>
+            <div
+                style="margin-top:18px;background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:14px">
+                <div>
+                    <h3 style="margin-top:0">طرق الدفع المتاحة (يظهر للعامة)</h3>
+                    <div class="item"
+                        style="background:var(--accent-2);padding:12px;border-radius:14px;margin-bottom:8px">💸
+                        <b>Instapay:</b> <span id="instaId">ORCA.SWIM@instapay</span>
+                        <div style="margin-top:8px;display:flex;gap:10px;align-items:center">
+                            <img id="instaQR" alt="QR"
+                                style="width:110px;height:110px;border-radius:12px;background:#fff;border:1px solid #e5e7eb" />
+                            <span class="muted">امسح الـQR للتحويل المباشر</span>
+                        </div>
+                    </div>
+                    <div class="item" style="background:#ffe9df;padding:12px;border-radius:14px">📱 <b>Vodafone
+                            Cash:</b> <span id="voda">0100 000 0000</span></div>
+                    <div class="muted" style="margin-top:8px">يمكن تعديلها من لوحة التحكم.</div>
+                </div>
+                <div>
+                    <h3 style="margin-top:0">روابط السوشيال</h3>
+                    <div style="display:flex;gap:10px;flex-wrap:wrap">
+                        <a class="btn" style="background:#e5e7eb" href="#" target="_blank">Facebook</a>
+                        <a class="btn" style="background:#e5e7eb" href="#" target="_blank">Instagram</a>
+                        <a class="btn" style="background:#e5e7eb" href="#" target="_blank">TikTok</a>
+                        <a class="btn" style="background:#e5e7eb" href="#" target="_blank">WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pros">
+        <div class="container">
+            <h2>🏆 أمهر السباحين</h2>
+            <div id="prosList" class="cards"></div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <div class="container">
+            <h2>المعرض</h2>
+            <div id="galleryGrid" class="gallery"></div>
+            <h3 style="margin-top:26px">معرض الفيديو</h3>
+            <div id="videoGrid" class="gallery"></div>
+        </div>
+    </section>
+
+    <section id="inquiry" style="background:#fff;box-shadow:var(--shadow)">
+        <div class="container">
+            <h2>🔎 استعلام عن الاشتراك</h2>
+            <div class="row">
+                <div><label>رقم الهاتف</label><input id="qPhone" placeholder="مثال: 01012345678"></div>
+                <div><label>الاسم</label><input id="qName" placeholder="ابحث بالاسم"></div>
+                <div><label>كود العضوية (ORCA-0001)</label><input id="qCode" placeholder="ORCA-0001"></div>
+            </div>
+            <div style="margin-top:12px;display:flex;gap:10px;align-items:center"><button class="btn btn-primary"
+                    id="doQuery">استعلام</button><button class="btn" id="clearQuery">مسح</button></div>
+            <div id="queryResult" style="margin-top:16px"></div>
+        </div>
+    </section>
+
+    <section id="admin" class="admin">
+        <div class="container">
+            <h2>لوحة التحكم</h2>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+                <div style="background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:14px">
+                    <h3 style="margin:0 0 8px">إعدادات عامة</h3>
+                    <div class="row">
+                        <div><label>Instapay</label><input id="setInsta"></div>
+                        <div><label>Vodafone Cash</label><input id="setVoda"></div>
+                        <div><label>أيام التنبيه قبل الانتهاء</label><input id="warnDays" type="number" min="1"
+                                value="10"></div>
+                    </div>
+                    <div style="margin-top:10px"><button class="btn btn-primary" id="saveSettings">حفظ
+                            الإعدادات</button></div>
+                </div>
+                <div style="background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:14px">
+                    <h3 style="margin:0 0 8px">إضافة صور للمعرض</h3>
+                    <input id="galleryPicker" type="file" accept="image/*" multiple>
+                    <div class="muted" style="margin-top:6px">تُحفظ الصور في المتصفح (LocalStorage).</div>
+                    <hr style="margin:14px 0;border:none;border-top:1px solid #eee">
+                    <h3 style="margin:0 0 8px">إضافة فيديوهات للمعرض</h3>
+                    <input id="videoPicker" type="file" accept="video/*" multiple>
+                    <div class="muted" style="margin-top:6px">يُحفظ الفيديو محليًا (قد يستهلك مساحة أكبر).</div>
+                </div>
+            </div>
+
+            <div style="background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:14px;margin-bottom:14px">
+                <h3 style="margin:0 0 8px">إضافة/تعديل سبّاح</h3>
+                <div class="row">
+                    <div><label>الاسم</label><input id="fName"></div>
+                    <div><label>الهاتف</label><input id="fPhone"></div>
+                    <div><label>كود العضوية</label>
+                        <div style="display:flex;gap:8px"><input id="fCode" placeholder="ORCA-0001"><button class="btn"
+                                id="genCode">توليد كود</button></div>
+                    </div>
+                </div>
+                <div class="row" style="margin-top:10px">
+                    <div><label>رقم القيد</label><input id="fRegNo" placeholder="مثال: 2025-123"></div>
+                    <div><label>المعرف (ID)</label><input id="fId" readonly placeholder="يتولّد تلقائيًا"></div>
+                    <div><label>المستوى</label><select id="fLevel">
+                            <option>تعليم</option>
+                            <option>نجوم</option>
+                            <option>فرق</option>
+                        </select></div>
+                </div>
+                <div class="row" style="margin-top:10px">
+                    <div><label>النجوم (0-5)</label><select id="fStars">
+                            <option>0</option>
+                            <option>1</option>
+                            <option>2</option>
+                            <option>3</option>
+                            <option selected>4</option>
+                            <option>5</option>
+                        </select></div>
+                    <div><label>تاريخ الميلاد</label><input id="fDob" type="date"></div>
+                    <div><label>صورة (اختياري)</label><input id="fAvatar" type="file" accept="image/*"></div>
+                </div>
+                <div class="row" style="margin-top:10px">
+                    <div><label>تاريخ البداية</label><input id="fStart" type="date"></div>
+                    <div><label>مدة الاشتراك (بالأشهر)</label><input id="fMonths" type="number" min="1" value="1"></div>
+                    <div><label>نبذة تعريفيّة</label><textarea id="fBio" rows="2"
+                            placeholder="اكتب نبذة مختصرة ويمكن تعديلها لاحقًا"></textarea></div>
+                </div>
+                <div style="margin-top:10px;display:flex;gap:14px;align-items:center">
+                    <label style="display:flex;align-items:center;gap:8px"><input id="fPro" type="checkbox"> إظهار في
+                        "أمهر السباحين"</label>
+                    <button class="btn" id="calcEnd">حساب النهاية</button>
+                    <div id="calcOut" class="muted"></div>
+                    <span style="flex:1"></span><button class="btn" id="resetForm">مسح</button><button
+                        class="btn btn-primary" id="saveSwimmer">حفظ</button>
+                </div>
+            </div>
+
+            <div class="table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>رقم القيد</th>
+                            <th>الاسم</th>
+                            <th>الهاتف</th>
+                            <th>الكود</th>
+                            <th>المستوى</th>
+                            <th>نجوم</th>
+                            <th>البداية</th>
+                            <th>النهاية</th>
+                            <th>الحالة</th>
+                            <th>أمهر</th>
+                            <th>إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rows"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container"
+            style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+            <div class="brand"><span class="dot"></span><span>ORCA</span></div>
+            <div class="muted">© <span id="yr"></span> Orca Academy. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <div id="loginModal" class="modal">
+        <div class="box">
+            <h3 style="margin-top:0">تسجيل دخول الأدمن</h3>
+            <div class="row">
+                <div><label>المستخدم</label><input id="uName" value="admin"></div>
+                <div><label>كلمة المرور</label><input id="uPass" type="password" value="orca1996@"></div>
+                <div><label>تذكّرني</label><select id="remember">
+                        <option value="0">لا</option>
+                        <option value="1">نعم</option>
+                    </select></div>
+            </div>
+            <div style="margin-top:10px;display:flex;gap:8px;justify-content:flex-end"><button class="btn"
+                    id="closeLogin">إغلاق</button><button class="btn btn-primary" id="doLogin">دخول</button></div>
+            <div id="loginMsg" class="muted" style="margin-top:8px"></div>
+        </div>
+    </div>
+
+    <div class="toasts" id="toasts"></div>
+
+    <script>
+        const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+        const fmt = d => new Date(d).toLocaleDateString('ar-EG');
+        const daysBetween = (a, b) => Math.ceil((b - a) / 86400000);
+        const K = { swimmers: 'orca_swimmers', gallery: 'orca_gallery', videos: 'orca_videos', settings: 'orca_settings', seq: 'orca_seq', sid: 'orca_sid', auth: 'orca_auth' }
+        let swimmers = JSON.parse(localStorage.getItem(K.swimmers) || '[]');
+        let gallery = JSON.parse(localStorage.getItem(K.gallery) || '[]');
+        let videos = JSON.parse(localStorage.getItem(K.videos) || '[]');
+        let settings = JSON.parse(localStorage.getItem(K.settings) || '{}');
+        let seq = parseInt(localStorage.getItem(K.seq) || '1', 10);
+        let sid = parseInt(localStorage.getItem(K.sid) || '1001', 10);
+        if (!swimmers.length) { swimmers = [{ sid: 1001, regNo: '2025-001', name: 'محمد يحيي', phone: '01000000001', code: 'ORCA-0001', level: 'متقدم', stars: 5, dob: '2010-07-10', start: '2025-08-01', months: 1, pro: true, bio: 'سبّاح سريع يهتم بالأسلوب الحر.', avatar: '' }, { sid: 1002, regNo: '2025-002', name: 'سارة علي', phone: '01000000002', code: 'ORCA-0002', level: 'مبتدئ', stars: 3, dob: '2013-05-01', start: '2025-07-20', months: 2, pro: false, bio: 'تحسن ملحوظ أسبوعيًا.', avatar: '' }]; localStorage.setItem(K.swimmers, JSON.stringify(swimmers)); localStorage.setItem(K.sid, '1003'); }
+        if (!settings.warnDays) settings.warnDays = 10; if (!settings.insta) settings.insta = 'ORCA.SWIM@instapay'; if (!settings.voda) settings.voda = '0100 000 0000'; writeSettings(); renderQR();
+        const isLogged = () => sessionStorage.getItem(K.auth) === '1' || localStorage.getItem(K.auth) === '1';
+        const login = (remember = false) => { (remember ? localStorage : sessionStorage).setItem(K.auth, '1'); toggleAdmin(true) }; const logout = () => { sessionStorage.removeItem(K.auth); localStorage.removeItem(K.auth); toggleAdmin(false) };
+        function toggleAdmin(show) { const el = $('#admin'); if (show) { el.classList.add('show'); $('#loginBtn').textContent = 'تسجيل خروج' } else { el.classList.remove('show'); $('#loginBtn').textContent = 'تسجيل دخول' } }
+        function renderPros() { const box = $('#prosList'); box.innerHTML = ''; swimmers.filter(x => x.pro).forEach(s => box.appendChild(swimmerCard(s, true))); }
+        function swimmerCard(s, withBadge = false) { const { end, status, remain } = calcEndStatus(s); const card = document.createElement('div'); card.className = 'card'; const badgeClr = status === 'expired' ? '#ef4444' : status === 'soon' ? '#f59e0b' : null; card.innerHTML = `${withBadge ? `<div class=\"badge\" style=\"background:${badgeClr || 'var(--accent)'}\">${status === 'ok' ? 'ساري' : status === 'soon' ? `ينتهي خلال ${remain} يوم` : 'انتهى'}</div>` : ''}<div style=\"display:flex;gap:12px;align-items:center\"><img class=\"avatar\" src=\"${s.avatar || placeholder(s.name)}\" alt=\"${s.name}\"><div><div style=\"font-weight:700\">${s.name}</div><div class=\"stars\">${'★'.repeat(+s.stars || 0)}${'☆'.repeat(5 - (+s.stars || 0))}</div><div class=\"muted\">ID: ${s.sid || '-'} • القيد: ${s.regNo || '-'} • الكود: ${s.code} • الهاتف: ${s.phone}</div><div class=\"muted\">${s.bio || ''}</div></div></div>`; return card }
+        function renderTable() { const tb = $('#rows'); tb.innerHTML = ''; const alerts = []; swimmers.forEach((s, i) => { const { end, status, remain } = calcEndStatus(s); if (status !== 'ok') alerts.push({ name: s.name, status, remain }); const tr = document.createElement('tr'); tr.innerHTML = `<td>${s.sid || '-'}</td><td>${s.regNo || '-'}</td><td>${s.name}</td><td>${s.phone}</td><td>${s.code}</td><td>${s.level || ''}</td><td>${s.stars || 0}</td><td>${s.start ? fmt(s.start) : '-'}</td><td>${end ? fmt(end) : '-'}</td><td>${statusPill(status, remain)}</td><td>${s.pro ? 'نعم' : 'لا'}</td><td class=\"action\"><button class=\"btn\" data-act=\"edit\" data-i=\"${i}\">تعديل</button><button class=\"btn\" data-act=\"del\" data-i=\"${i}\">حذف</button></td>`; tb.appendChild(tr) }); showAlerts(alerts) }
+        function renderGallery() { const g = $('#galleryGrid'); g.innerHTML = ''; gallery.forEach(src => { const im = document.createElement('img'); im.loading = 'lazy'; im.src = src; g.appendChild(im) }); const vg = $('#videoGrid'); vg.innerHTML = ''; videos.forEach(src => { const v = document.createElement('video'); v.src = src; v.controls = true; v.style.width = '100%'; v.style.height = '180px'; v.style.objectFit = 'cover'; v.style.borderRadius = '16px'; v.style.boxShadow = 'var(--shadow)'; vg.appendChild(v) }) }
+        function statusPill(st, days) { if (st === 'expired') return `<span class=\"pill exp\">انتهى</span>`; if (st === 'soon') return `<span class=\"pill warn\">${days} يوم متبقٍ</span>`; return `<span class=\"pill ok\">ساري</span>` }
+        function calcEndStatus(s) { if (!s.start || !s.months) return { end: null, status: 'na', remain: 0 }; const start = new Date(s.start); const end = new Date(start); end.setMonth(end.getMonth() + Number(s.months || 1)); const today = new Date(); const remain = daysBetween(today, end); let status = 'ok'; if (remain <= 0) status = 'expired'; else if (remain <= Number(settings.warnDays || 10)) status = 'soon'; return { end, status, remain } }
+        function writeSettings() { $('#instaId').textContent = settings.insta; $('#voda').textContent = settings.voda; $('#setInsta').value = settings.insta; $('#setVoda').value = settings.voda; $('#warnDays').value = settings.warnDays }
+        function renderQR() { const val = encodeURIComponent(settings.insta || ''); const img = $('#instaQR'); if (img) img.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${val}` }
+        function placeholder(name) { const ch = (name || 'أ').charAt(0); const svg = encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64'><rect width='100%' height='100%' rx='16' ry='16' fill='%23e5e7eb'/><text x='50%' y='58%' dominant-baseline='middle' text-anchor='middle' font-family='Cairo' font-weight='700' font-size='28' fill='%23737185'>${ch}</text></svg>`); return `data:image/svg+xml,${svg}` }
+        let editIndex = -1; function resetForm() { editIndex = -1; $('#fName').value = ''; $('#fPhone').value = ''; $('#fCode').value = ''; $('#fDob').value = ''; $('#fStart').value = ''; $('#fMonths').value = '1'; $('#fLevel').value = 'تعليم'; $('#fStars').value = '4'; $('#fAvatar').value = ''; $('#fPro').checked = false; $('#fRegNo').value = ''; $('#fId').value = ''; $('#fBio').value = ''; $('#calcOut').textContent = '' }
+        function fillForm(s) { $('#fName').value = s.name || ''; $('#fPhone').value = s.phone || ''; $('#fCode').value = s.code || ''; $('#fDob').value = s.dob || ''; $('#fStart').value = s.start || ''; $('#fMonths').value = s.months || 1; $('#fLevel').value = s.level || 'تعليم'; $('#fStars').value = s.stars || 0; $('#fPro').checked = !!s.pro; $('#fRegNo').value = s.regNo || ''; $('#fId').value = s.sid || ''; $('#fBio').value = s.bio || '' }
+        $('#genCode').onclick = () => { const next = (seq || 1).toString().padStart(4, '0'); const code = `ORCA-${next}`; $('#fCode').value = code; seq++; localStorage.setItem(K.seq, String(seq)) }
+        $('#calcEnd').onclick = () => { const start = $('#fStart').value, months = Number($('#fMonths').value || 1); if (!start) { $('#calcOut').textContent = 'أدخل تاريخ البداية'; return } const d = new Date(start); d.setMonth(d.getMonth() + months); $('#calcOut').textContent = 'تاريخ النهاية: ' + fmt(d) }
+        $('#resetForm').onclick = resetForm
+        $('#saveSwimmer').onclick = async () => { let avatarData = ''; const file = $('#fAvatar').files[0]; if (file) { avatarData = await fileToBase64(file) } const s = { sid: $('#fId').value ? Number($('#fId').value) : sid++, regNo: $('#fRegNo').value.trim(), name: $('#fName').value.trim(), phone: $('#fPhone').value.trim(), code: $('#fCode').value.trim(), dob: $('#fDob').value || '', start: $('#fStart').value || '', months: Number($('#fMonths').value || 1), level: $('#fLevel').value, stars: Number($('#fStars').value || 0), pro: $('#fPro').checked, bio: $('#fBio').value.trim() }; if (avatarData) s.avatar = avatarData; if (!s.name || !s.code) { alert('الاسم والكود مطلوبان'); return } if (editIndex > -1) { swimmers[editIndex] = { ...swimmers[editIndex], ...s } } else { swimmers.push(s) } localStorage.setItem(K.swimmers, JSON.stringify(swimmers)); localStorage.setItem(K.sid, String(sid)); renderTable(); renderPros(); resetForm(); alert('تم الحفظ') }
+        $('#rows').addEventListener('click', e => { const btn = e.target.closest('button'); if (!btn) return; const i = +btn.dataset.i; if (btn.dataset.act === 'edit') { editIndex = i; fillForm(swimmers[i]); window.scrollTo({ top: document.getElementById('admin').offsetTop - 80, behavior: 'smooth' }) } if (btn.dataset.act === 'del') { if (confirm('حذف السباح؟')) { swimmers.splice(i, 1); localStorage.setItem(K.swimmers, JSON.stringify(swimmers)); renderTable(); renderPros() } } })
+        $('#saveSettings').onclick = () => { settings = { insta: $('#setInsta').value.trim() || settings.insta, voda: $('#setVoda').value.trim() || settings.voda, warnDays: Number($('#warnDays').value || 10) }; localStorage.setItem(K.settings, JSON.stringify(settings)); writeSettings(); renderQR(); alert('تم حفظ الإعدادات') }
+        $('#galleryPicker').addEventListener('change', async e => { const files = [...e.target.files]; for (const f of files) { gallery.push(await fileToBase64(f)) } localStorage.setItem(K.gallery, JSON.stringify(gallery)); renderGallery(); e.target.value = '' });
+        $('#videoPicker').addEventListener('change', async e => { const files = [...e.target.files]; for (const f of files) { videos.push(await fileToBase64(f)) } localStorage.setItem(K.videos, JSON.stringify(videos)); renderGallery(); e.target.value = '' });
+        function fileToBase64(file) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file) }) }
+        $('#doQuery').onclick = () => { const name = $('#qName').value.trim(); const phone = $('#qPhone').value.trim(); const code = $('#qCode').value.trim().toUpperCase(); const list = swimmers.filter(s => (!name || s.name.includes(name)) && (!phone || s.phone.includes(phone)) && (!code || (s.code || '').toUpperCase() === code)); const out = $('#queryResult'); out.innerHTML = ''; if (!list.length) { out.innerHTML = '<div class="muted">لا توجد نتائج</div>'; return } list.forEach(s => { const { end, status, remain } = calcEndStatus(s); const card = document.createElement('div'); card.className = 'card'; card.innerHTML = `<div style=\"display:flex;gap:12px;align-items:center\"><img class=\"avatar\" src=\"${s.avatar || placeholder(s.name)}\" alt=\"${s.name}\"><div><div style=\"font-weight:800\">${s.name}</div><div class=\"muted\">ID: ${s.sid} • القيد: ${s.regNo || '-'} • الكود: ${s.code} • المستوى: ${s.level || '-'} • نجوم: ${s.stars || 0}</div><div>${s.bio || ''}</div><div>البداية: ${s.start ? fmt(s.start) : '-'} • النهاية: ${end ? fmt(end) : '-'}</div>${status === 'soon' ? `<div class='pill warn' style='margin-top:6px'>⏰ باقي ${remain} يوم</div>` : status === 'expired' ? `<div class='pill exp' style='margin-top:6px'>⛔ انتهى الاشتراك</div>` : `<div class='pill ok' style='margin-top:6px'>ساري</div>`}</div></div>`; out.appendChild(card) }) }
+        $('#clearQuery').onclick = () => { $('#qName').value = ''; $('#qPhone').value = ''; $('#qCode').value = ''; $('#queryResult').innerHTML = '' }
+        $('#loginBtn').onclick = () => { if (isLogged()) { if (confirm('تأكيد تسجيل الخروج؟')) logout(); return } $('#loginModal').classList.add('show') }
+        $('#closeLogin').onclick = () => $('#loginModal').classList.remove('show')
+        $('#doLogin').onclick = () => { const u = $('#uName').value.trim(); const p = $('#uPass').value.trim(); if (u === 'admin' && p === 'orca1996@') { login($('#remember').value === '1'); $('#loginModal').classList.remove('show'); $('#loginMsg').textContent = '' } else { $('#loginMsg').textContent = 'بيانات غير صحيحة' } }
+        function showAlerts(alerts) { const box = $('#toasts'); box.innerHTML = ''; alerts.slice(0, 3).forEach(a => { const el = document.createElement('div'); const type = a.status === 'expired' ? 'err' : 'warn'; el.className = 'toast ' + (type); el.innerHTML = `${a.status === 'expired' ? '⛔' : '⏰'} <b>${a.name}</b> ${a.status === 'expired' ? 'انتهى اشتراكه' : 'ينتهي خلال ' + a.remain + ' يوم'}`; box.appendChild(el); setTimeout(() => { el.remove() }, 6000) }) }
+        window.addEventListener('DOMContentLoaded', () => { document.getElementById('yr').textContent = new Date().getFullYear(); if (isLogged()) toggleAdmin(true); renderTable(); renderPros(); renderGallery(); renderQR() });
+    </script>
+</body>
+
+</html>
